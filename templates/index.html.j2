@@ -1,0 +1,27 @@
+{% extends "base.html.j2" %}
+{% block content %}
+  <main>
+    <span class="eyebrow">backend / AI engineering</span>
+    <h1>{{ name }}</h1>
+    <p class="claim">{{ claim }}</p>
+    <p class="status mono">{{ status }}</p>
+    <div class="links">
+      <a href="{{ github }}">GitHub</a>
+      <a href="{{ linkedin }}">LinkedIn</a>
+      <a href="mailto:{{ email }}">Email</a>
+    </div>
+
+    <div class="preview-heading">
+      <h2>recent work</h2>
+      <a href="work.html">~/work →</a>
+    </div>
+    <div class="preview-list">
+      {% for case in cases %}
+      <a class="preview-row" href="work-{{ case.slug }}.html">
+        <span class="num mono">0{{ loop.index }}</span>
+        <span class="title">{{ case.title }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </main>
+{% endblock %}

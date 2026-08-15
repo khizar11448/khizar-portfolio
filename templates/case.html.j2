@@ -1,0 +1,36 @@
+{% extends "base.html.j2" %}
+{% block content %}
+  <main>
+    <span class="eyebrow">~/work/{{ case.slug }}</span>
+    <h1>{{ case.title }}</h1>
+    <div class="case-meta">
+      <span><strong>role</strong> {{ case.role }}</span>
+      <span><strong>context</strong> {{ case.context }}</span>
+    </div>
+
+    <div class="tags" style="margin-bottom: 2.5rem;">
+      {% for t in case.stack %}<span class="tag">{{ t }}</span>{% endfor %}
+    </div>
+
+    <section class="block">
+      <h2 class="section-label">problem</h2>
+      <p>{{ case.problem }}</p>
+    </section>
+
+    <section class="block">
+      <h2 class="section-label">approach</h2>
+      <p>{{ case.approach }}</p>
+    </section>
+
+    <section class="block">
+      <h2 class="section-label">outcome</h2>
+      <p>{{ case.outcome }}</p>
+      {% if case.link %}<a class="case-link" href="{{ case.link }}">view repo →</a>{% endif %}
+    </section>
+
+    <div class="case-nav">
+      <a href="work.html">← all work</a>
+      {% if next_case %}<a href="work-{{ next_case.slug }}.html">next: {{ next_case.title.split(' — ')[0] }} →</a>{% endif %}
+    </div>
+  </main>
+{% endblock %}

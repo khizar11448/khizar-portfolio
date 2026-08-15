@@ -1,0 +1,23 @@
+{% extends "base.html.j2" %}
+{% block content %}
+  <main>
+    <span class="eyebrow">~/contact</span>
+    <h1>Contact</h1>
+    <p class="claim">Reach out about backend or AI engineering roles, or just to talk shop.</p>
+
+    <div style="margin-top: 2rem;">
+      <div class="contact-row">
+        <span class="label mono">email</span>
+        <a href="mailto:{{ email }}">{{ email }}</a>
+      </div>
+      <div class="contact-row">
+        <span class="label mono">github</span>
+        <a href="{{ github }}">{{ github }}</a>
+      </div>
+      <div class="contact-row">
+        <span class="label mono">linkedin</span>
+        <a href="{{ linkedin }}">{{ linkedin }}</a>
+      </div>
+    </div>
+  </main>
+{% endblock %}

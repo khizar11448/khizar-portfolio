@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hisab Kitaab — bookkeeping system for a steel mill — Khizar Younas</title>
+  <meta name="description" content="Real business software for a real business: income, expenses, invoicing, and inventory in one place." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2335507A'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle' fill='%23FAF9F5' font-family='monospace'%3E~%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="static/style.css" />
+</head>
+<body>
+  <header class="site">
+    <a class="logo" href="index.html">~/KY</a>
+    <nav class="path">
+      
+      <a href="index.html" >~/</a>
+      
+      <a href="work.html" aria-current="page">~/work</a>
+      
+      <a href="about.html" >~/about</a>
+      
+      <a href="contact.html" >~/contact</a>
+      
+    </nav>
+  </header>
+
+  
+  <main>
+    <span class="eyebrow">~/work/hisab-kitaab</span>
+    <h1>Hisab Kitaab — bookkeeping system for a steel mill</h1>
+    <div class="case-meta">
+      <span><strong>role</strong> Independent build</span>
+      <span><strong>context</strong> Family business — steel mill</span>
+    </div>
+
+    <div class="tags" style="margin-bottom: 2.5rem;">
+      <span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">JWT auth</span><span class="tag">SQL</span>
+    </div>
+
+    <section class="block">
+      <h2 class="section-label">problem</h2>
+      <p>A steel mill running its books by hand or in scattered spreadsheets has no single place to see income vs. expenses, outstanding invoices, or what's actually left in inventory.</p>
+    </section>
+
+    <section class="block">
+      <h2 class="section-label">approach</h2>
+      <p>Built a full hisab kitaab (bookkeeping) system: a FastAPI backend with JWT authentication and endpoints for inventory, customers, invoices, expenses, and a dashboard view, backing a React frontend. Rather than running frontend and backend as two separate services, the backend serves the built frontend directly — one process, one port, one thing to deploy and keep running instead of two.</p>
+    </section>
+
+    <section class="block">
+      <h2 class="section-label">outcome</h2>
+      <p>A single deployable system covering income/expense tracking, invoicing and payments, inventory, and reporting — built for a business that actually needs it, not a portfolio-only demo.</p>
+      
+    </section>
+
+    <div class="case-nav">
+      <a href="work.html">← all work</a>
+      <a href="work-nova.html">next: Nova →</a>
+    </div>
+  </main>
+
+
+  <footer class="site">built by hand, page by page — Khizar Younas</footer>
+</body>
+</html>

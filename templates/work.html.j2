@@ -1,0 +1,22 @@
+{% extends "base.html.j2" %}
+{% block content %}
+  <main class="wide">
+    <span class="eyebrow">~/work</span>
+    <h1>Work</h1>
+    <p class="claim">Four builds, strongest first. Each one is something that had to actually run, not just demo.</p>
+
+    <div class="case-list">
+      {% for case in cases %}
+      <a class="case-row" href="work-{{ case.slug }}.html">
+        <span class="num mono">0{{ loop.index }} / {{ case.context }}</span>
+        <h3>{{ case.title }}</h3>
+        <p class="one-liner">{{ case.one_liner }}</p>
+        <div class="tags">
+          {% for t in case.stack %}<span class="tag">{{ t }}</span>{% endfor %}
+        </div>
+        <span class="open-hint">open case →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </main>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html.j2" %}
+{% block content %}
+  <main>
+    <span class="eyebrow">~/about</span>
+    <h1>About</h1>
+
+    <div class="about-section" style="margin-top: 2rem;">
+      <p>{{ bio }}</p>
+      <p>{{ current }}</p>
+    </div>
+
+    <div class="about-section">
+      <h2>coursework</h2>
+      <ul class="coursework">
+        {% for c in coursework %}<li>{{ c }}</li>{% endfor %}
+      </ul>
+    </div>
+
+    <div class="about-section">
+      <h2>stack</h2>
+      <div class="stack-tags">
+        {% for s in stack %}<span class="tag">{{ s }}</span>{% endfor %}
+      </div>
+    </div>
+  </main>
+{% endblock %}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fly Rank — LLM-backed summarization endpoint — Khizar Younas</title>
+  <meta name="description" content="A FastAPI endpoint that turns a raw LLM call into something you can actually run in production." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2335507A'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle' fill='%23FAF9F5' font-family='monospace'%3E~%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="static/style.css" />
+</head>
+<body>
+  <header class="site">
+    <a class="logo" href="index.html">~/KY</a>
+    <nav class="path">
+      
+      <a href="index.html" >~/</a>
+      
+      <a href="work.html" aria-current="page">~/work</a>
+      
+      <a href="about.html" >~/about</a>
+      
+      <a href="contact.html" >~/contact</a>
+      
+    </nav>
+  </header>
+
+  
+  <main>
+    <span class="eyebrow">~/work/fly-rank</span>
+    <h1>Fly Rank — LLM-backed summarization endpoint</h1>
+    <div class="case-meta">
+      <span><strong>role</strong> Backend AI Engineering Intern</span>
+      <span><strong>context</strong> Fly Rank internship, backend track</span>
+    </div>
+
+    <div class="tags" style="margin-bottom: 2.5rem;">
+      <span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">Groq API</span><span class="tag">SQL cache</span><span class="tag">Docker</span>
+    </div>
+
+    <section class="block">
+      <h2 class="section-label">problem</h2>
+      <p>A summarization endpoint that just calls an LLM API and returns the result works fine in a demo and falls over in production: the provider times out or errors, the same document gets summarized twice at full cost, and nobody can see where the token budget is going.</p>
+    </section>
+
+    <section class="block">
+      <h2 class="section-label">approach</h2>
+      <p>Built the endpoint around a provider seam — an abstraction layer between the route and the actual LLM call — so the provider (Groq today) can be swapped without touching endpoint logic. Added immediate retry on failure rather than exponential backoff, since the assignment's latency budget didn't allow long backoff windows. Added a database-backed response cache (not in-memory, so it survives a restart) keyed on the input, which cut repeat-call cost and latency on duplicate requests. Every call logs token usage so cost is visible per-request, not just as a monthly bill.</p>
+    </section>
+
+    <section class="block">
+      <h2 class="section-label">outcome</h2>
+      <p>A summarization endpoint where a provider outage, a duplicate request, or a runaway cost are all things the system already accounts for, not things that show up as an incident later.</p>
+      
+    </section>
+
+    <div class="case-nav">
+      <a href="work.html">← all work</a>
+      <a href="work-ai-ids.html">next: AI-IDS →</a>
+    </div>
+  </main>
+
+
+  <footer class="site">built by hand, page by page — Khizar Younas</footer>
+</body>
+</html>
